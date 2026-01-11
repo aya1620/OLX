@@ -1,0 +1,225 @@
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 6rem 1rem 2rem;
+    min-height: calc(100vh - 140px);
+    font-family: inherit;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #002f34;
+    text-align: left;
+    margin-bottom: 2rem;
+    letter-spacing: -0.5px;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.form {
+    /* Removed container styles */
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+}
+
+.section {
+    margin-bottom: 3rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* 2 column grid */
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.secTitle {
+    grid-column: 1 / -1;
+    /* Title spans full width */
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #002f34;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.inputGrp {
+    margin-bottom: 0;
+    /* Let grid gap handle spacing */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Make specific elements full width */
+.inputGrp:last-child,
+.inputGrp:has(.textarea) {
+    grid-column: 1 / -1;
+}
+
+/* Target the photos section to be full width */
+.section:has(.imageUpload) {
+    display: block;
+    /* Photos section doesn't need grid */
+}
+
+.label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #002f34;
+}
+
+.input,
+.textarea,
+.select {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    color: #002f34;
+    background-color: #fcfcfc;
+    border: 1px solid #d8dfe0;
+    border-radius: 6px;
+    /* Slightly tighter radius */
+    transition: all 0.2s ease-in-out;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+    background-color: #fff;
+    border-color: #002f34;
+    box-shadow: 0 0 0 2px rgba(0, 47, 52, 0.1);
+    outline: none;
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+}
+
+.select {
+    padding-right: 2.5rem;
+}
+
+.imgGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+
+.imgContainer {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #d8dfe0;
+    background: #fcfcfc;
+}
+
+.img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.removeImgBtn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0, 47, 52, 0.7);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.2s;
+}
+
+.removeImgBtn:hover {
+    background: rgba(255, 112, 67, 0.9);
+}
+
+.imgUpload {
+    border: 2px dashed #ccd5d6;
+    border-radius: 8px;
+    aspect-ratio: 1;
+    /* Match preview size */
+    padding: 1rem;
+    text-align: center;
+    background-color: #fafbfc;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.imageUpload:hover {
+    border-color: #002f34;
+    background-color: #f0f4f5;
+}
+
+.uploadIcon {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+    color: #002f34;
+    opacity: 0.7;
+}
+
+.uploadText {
+    font-size: 0.8rem;
+    color: #002f34;
+    font-weight: 600;
+}
+
+.submitButton {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    /* Don't stretch on wide screens */
+    margin: 2rem auto 0 0;
+    /* Left align or auto for center? User said organized. */
+    padding: 16px 32px;
+    background-color: #002f34;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.submitButton:hover {
+    background-color: #003b41;
+}
+
+/* RTL Support */
+[dir="rtl"] .title,
+[dir="rtl"] .secTitle,
+[dir="rtl"] .label {
+    text-align: right;
+}
+
+[dir="rtl"] .submitButton {
+    margin: 2rem 0 0 auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .section {
+        grid-template-columns: 1fr;
+        /* Stack on mobile */
+    }
+}
