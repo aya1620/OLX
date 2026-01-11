@@ -16,11 +16,9 @@ export default function PostAd({ categories }: PostAdProps) {
     const [step, setStep] = useState<1 | 2>(1);
     const [selectedCat, setSelectedCat] = useState<Category | null>(null);
 
-    // Dynamic fields state
     const [fields, setFields] = useState<CategoryField[]>([]);
     const [loadingFields, setLoadingFields] = useState(false);
 
-    // Image upload state
     const [selectedImg, setSelectedImag] = useState<string[]>([]);
     const file = useRef<HTMLInputElement>(null);
 

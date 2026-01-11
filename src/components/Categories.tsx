@@ -39,7 +39,7 @@ export const Categories = ({ categories, onSelect }: Categories) => {
   const [error, setError] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
 
-  const [selectedSubCategory, setSelectedSubCat] = useState<Category | null>(null);
+  const [selectedSubCat, setSelectedSubCat] = useState<Category | null>(null);
   const [fields, setFields] = useState<CategoryField[]>([]);
   const [loadingFields, setLoadingFields] = useState(false);
 
@@ -116,7 +116,7 @@ export const Categories = ({ categories, onSelect }: Categories) => {
           <button className={styles.closeButton} onClick={closeModal}>×</button>
 
           <div className={styles.modalHeader}>
-            {selectedSubCategory && (
+            {selectedSubCat && (
               <button
                 className={styles.backBtn}
                 onClick={() => {
@@ -128,15 +128,15 @@ export const Categories = ({ categories, onSelect }: Categories) => {
               </button>
             )}
             <h2 className={styles.modalTitle}>
-              {selectedSubCategory
-                ? (language === 'ar' ? selectedSubCategory.name_l1 : selectedSubCategory.name)
+              {selectedSubCat
+                ? (language === 'ar' ? selectedSubCat.name_l1 : selectedSubCat.name)
                 : (language === 'ar' ? selectedCategory.name_l1 : selectedCategory.name)
               }
             </h2>
           </div>
 
           <div className={styles.modalBody}>
-            {!selectedSubCategory ? (
+            {!selectedSubCat ? (
               // List sub-categories
               <div className={styles.subGrid}>
                 {selectedCategory.children?.map(sub => (

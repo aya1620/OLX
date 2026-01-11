@@ -18,7 +18,6 @@
 }
 
 .form {
-    /* Removed container styles */
     background: transparent;
     padding: 0;
     box-shadow: none;
@@ -29,14 +28,12 @@
     margin-bottom: 3rem;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    /* 2 column grid */
     gap: 1.5rem;
     align-items: start;
 }
 
 .secTitle {
     grid-column: 1 / -1;
-    /* Title spans full width */
     font-size: 1.3rem;
     font-weight: 700;
     color: #002f34;
@@ -46,21 +43,19 @@
 
 .inputGrp {
     margin-bottom: 0;
-    /* Let grid gap handle spacing */
     display: flex;
     flex-direction: column;
 }
 
-/* Make specific elements full width */
 .inputGrp:last-child,
 .inputGrp:has(.textarea) {
     grid-column: 1 / -1;
 }
 
-/* Target the photos section to be full width */
+
 .section:has(.imageUpload) {
     display: block;
-    /* Photos section doesn't need grid */
+
 }
 
 .label {
@@ -81,7 +76,6 @@
     background-color: #fcfcfc;
     border: 1px solid #d8dfe0;
     border-radius: 6px;
-    /* Slightly tighter radius */
     transition: all 0.2s ease-in-out;
 }
 
@@ -152,7 +146,6 @@
     border: 2px dashed #ccd5d6;
     border-radius: 8px;
     aspect-ratio: 1;
-    /* Match preview size */
     padding: 1rem;
     text-align: center;
     background-color: #fafbfc;
@@ -186,9 +179,7 @@
     display: block;
     width: 100%;
     max-width: 300px;
-    /* Don't stretch on wide screens */
     margin: 2rem auto 0 0;
-    /* Left align or auto for center? User said organized. */
     padding: 16px 32px;
     background-color: #002f34;
     color: #fff;
@@ -205,7 +196,6 @@
     background-color: #003b41;
 }
 
-/* RTL Support */
 [dir="rtl"] .title,
 [dir="rtl"] .secTitle,
 [dir="rtl"] .label {
@@ -216,10 +206,9 @@
     margin: 2rem 0 0 auto;
 }
 
-/* Responsive adjustments */
+
 @media (max-width: 768px) {
     .section {
         grid-template-columns: 1fr;
-        /* Stack on mobile */
     }
 }
