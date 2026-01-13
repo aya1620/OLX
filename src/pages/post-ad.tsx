@@ -154,7 +154,7 @@ export default function PostAd({ categories }: PostAdProps) {
                                 ))
                             )}
 
-                            <div className={styles.inputGrp}>
+                              <div className={styles.inputGrp}>
                                 <label className={styles.label}>{t.adTitle}</label>
                                 <input
                                     className={styles.input}
@@ -169,7 +169,7 @@ export default function PostAd({ categories }: PostAdProps) {
                                     className={styles.input}
                                     type="number"
                                     placeholder="0"
-                                />
+                                 />
                             </div>
 
                             <div className={styles.inputGrp}>
@@ -201,7 +201,7 @@ export default function PostAd({ categories }: PostAdProps) {
                                             type="button"
                                             className={styles.removeImgBtn}
                                             onClick={() => removeImage(index)}
-                                        >
+                                         >
                                             ✕
                                         </button>
                                     </div>
